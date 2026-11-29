@@ -18,7 +18,7 @@ def contar_aprobados_nativo(filas: list, minimo: float) -> int:
 
 def contar_aprobados_pandas(df: pd.DataFrame, minimo: float) -> int:
     """TODO: haga lo mismo con Pandas, en una sola línea."""
-    return 0
+    return int((df["promedio"] >= minimo).sum())
 
 
 # --- Ejercicio B: de Pandas a Python nativo ----------------------------
@@ -30,8 +30,14 @@ def promedio_examen_pandas(df: pd.DataFrame) -> float:
 def promedio_examen_nativo(filas: list) -> float:
     """TODO: haga lo mismo con un ciclo for y un acumulador.
     'filas' es una lista de diccionarios con la clave 'examen'."""
-    return 0.0
+    examenes = 0.0
+    for fila in filas:
+        examenes += fila["examen"]
+    return examenes / len(filas)
+
+
+
 
 lista = [60,80,100,90,42,50]
 print(contar_aprobados_nativo(lista, 70))
-
+print(f"Promedio de exámenes: {promedio_examen_nativo(examenes):.2f}")
