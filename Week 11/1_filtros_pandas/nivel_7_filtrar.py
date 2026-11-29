@@ -21,7 +21,7 @@ def aprobados(ruta, minimo):
     # su código aquí
     filtro = notas['promedio'] >= minimo
     notas = notas[filtro]
-    print(filtro)
+
     return notas
 
 

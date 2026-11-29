@@ -17,10 +17,9 @@ from nivel_6_columna_nueva import notas_con_promedio
 def en_riesgo(ruta, nota_maxima, asistencia_minima):
     """Estudiantes con promedio y asistencia bajos a la vez."""
     notas = notas_con_promedio(ruta)    # cascada: nivel 6
-    # su código aquí
-    return notas
-
-
+    filtro = (notas['promedio'] <= nota_maxima)  & (notas['asistencia'] <= asistencia_minima)
+    return notas[filtro]
+    
 if __name__ == "__main__":
     resultado = en_riesgo("notas.csv", 65, 80)
     print(resultado[["nombre", "promedio", "asistencia"]])
