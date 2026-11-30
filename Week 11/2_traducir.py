@@ -40,4 +40,4 @@ def promedio_examen_nativo(filas: list) -> float:
 
 lista = [60,80,100,90,42,50]
 print(contar_aprobados_nativo(lista, 70))
-print(f"Promedio de exámenes: {promedio_examen_nativo(examenes):.2f}")
+
