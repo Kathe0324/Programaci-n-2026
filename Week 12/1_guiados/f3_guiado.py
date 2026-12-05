@@ -15,4 +15,24 @@ Compruebe: python verificar.py g3
 """
 
 # Escriba TODO su código debajo de esta línea
+from pathlib import Path
+
+import pandas as pd
+from pathlib import Path
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA) # Aqui se lee el archivo CSV y se guarda en la variable datos
+
+filtro = datos["Año"] >= 2010 #Creo un vector de true/false para filtrar cuales se cumplen
+desde_2010 = datos[filtro]
+
+#muchos_nacimientos = datos[datos["Nacimientos"]] > 80000 esta es mas complicada
+muchos_nacimientos = datos[filtro]
+
+print("Tabla Filtrada:\n")
+print("Datos del 2010 en adelante:\n", desde_2010)
+print("Cantidad de filas desde 2010: \n",len(desde_2010))
+print("Datos con mas de 80,000 nacimientos:\n", muchos_nacimientos)
+print("Cantidad de dilas con mas de 80,000 nacimientos:\n", len(muchos_nacimientos))
+
 

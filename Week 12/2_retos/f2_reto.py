@@ -17,4 +17,27 @@ Compruebe: python verificar.py r2
 """
 
 # Escriba TODO su código debajo de esta línea
+from pathlib import Path
+
+import pandas as pd
+from pathlib import Path
+
+RUTA = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(RUTA) # Aqui se lee el archivo CSV y se guarda en la variable datos
+
+defunciones = datos['Defunciones']
+promedio_defunciones = defunciones.mean()
+max_defunciones = defunciones.max()
+min_defunciones = defunciones.min()
+total_defunciones = defunciones.sum()
+
+filtro = ["Año", "Defunciones"]
+tabla = datos[filtro]
+
+#datos[["Año","Nacimientos"]] Es posible asi pero se entiende mejor usando filtro
+print("Tabla Filtrada:\n", tabla.head())
+print(f"Promedio de defunciones: {promedio_defunciones:.2f}")
+print(f"Total de defunciones: {total_defunciones:.2f}")
+print(f"Cantidad maxima de defunciones: {max_defunciones:.2f}")
+print(f"Cantidad minima de defunciones: {min_defunciones:.2f}")
 
