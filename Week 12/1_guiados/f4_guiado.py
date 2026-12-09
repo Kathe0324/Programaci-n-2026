@@ -16,9 +16,6 @@ Compruebe: python verificar.py g4
 """
 
 # Escriba TODO su código debajo de esta línea
-
-from pathlib import Path
-
 import pandas as pd
 from pathlib import Path
 
