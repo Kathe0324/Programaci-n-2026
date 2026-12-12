@@ -1,4 +1,4 @@
-"""Plantilla para leer el CSV del proyecto."""
+"""Plantilla para leer el CSV del proyecto final."""
 
 import csv
 from pathlib import Path

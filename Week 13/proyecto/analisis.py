@@ -43,3 +43,27 @@ Compruebe: python verificar.py analisis
 """
 
 # Escriba TODO su código debajo de esta línea
+def resumen(df):
+     resumen = {
+          "Años" : len(df),
+          "Total Nacimientos": int(df["Nacimientos"].sum())
+     }
+     return resumen
+
+def filtrar_periodo(df, inicio, fin):
+     """
+          Esta función filtra los datos de un DataFrame según un rango de años especificado por el usuario.
+          Parámetros:
+               df (DataFrame): El DataFrame que contiene los datos a filtrar.
+               inicio (int): El año de inicio del rango.
+               fin (int): El año de fin del rango.
+          Retorna:
+               DataFrame: Un nuevo DataFrame que contiene solo las filas cuyo año está entre inicio y fin, ambos incluidos.
+     """
+     filtro = (df["Año"] >= inicio) & (df["Año"] <= fin)
+     return df.loc[filtro]
+
+if __name__ == "__main__":
+     from datos import preparar_datos
+     df = preparar_datos()
+     print("\nResumen:", resumen(df))
