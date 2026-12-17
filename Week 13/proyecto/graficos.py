@@ -48,6 +48,20 @@ def graficar_tendencias(df):
                 
   return grafico 
 
+def graficar_periodo(df,anio_inicio,anio_final):
+  periodo = df[(df["Año"] >= anio_inicio) & (df["Año"] <= anio_final)]
+  
+  if periodo.empty:
+    return None
+  
+  serie_x = "Año"
+  filtro = ["Nacimientos","Defunciones"]
+  grafico = df.plot(x = serie_x, y = filtro,
+                title = "Nacimientos y Defunciones en Costa Rica ({anio_inicio} - {anio_final})",
+                xlabel = "Año", ylabel = "Cantidad",
+                figsize = (10,6))
+  return grafico
+
 if __name__ == "__main__":
     from datos import preparar_datos
     df = preparar_datos()

@@ -59,7 +59,32 @@ def preparar_datos():
      datos = cargar_datos(RUTA)
      datos = agregar_saldo(datos)
      return datos
+
+def anios_saldo_menor (df, limite):
+     saldo = df["Nacimientos"] - df["Defunciones"]
+     residuo = df[saldo < limite]
+     return residuo
+
+def anio_record(df):
+     nac = df["Nacimientos"].idxmax()
+     defu = df["Defunciones"].idxmax()
      
+     anio_nac = df.loc[nac,"Año"]
+     max_anio = df.loc[nac,"Nacimientos"]
+     anio_defu = df.loc[defu,"Año"]
+     max_defu = df.loc[defu,"Defunciones"]
+     
+     return{
+          "Año récord de Nacimientos": anio_nac,
+          "Maximo de Naciminentos": int(max_anio),
+          "Año récord de Defunciones": anio_defu,
+          "Maximo de Defunciones": int(max_defu)
+     }
+     
+def mi_pregunta(df): #¿En cuántos años el número de nacimientos superó al de defunciones?
+     crecimiento = df["Nacimientos"] > df["Defunciones"]
+     return {"Años con mas crecimiento poblacional": int(len(crecimiento))}
+
 if __name__ == "__main__":
      print("Este es datos.py: la única puerta de entrada a los datos")
      print(preparar_datos())

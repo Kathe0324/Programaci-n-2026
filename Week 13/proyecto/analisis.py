@@ -46,7 +46,9 @@ Compruebe: python verificar.py analisis
 def resumen(df):
      resumen = {
           "Años" : len(df),
-          "Total Nacimientos": int(df["Nacimientos"].sum())
+          "Total Nacimientos": int(df["Nacimientos"].sum()),
+          "Total Defunciones": int(df["Defunciones"].sum()),
+          "Promedio Nacimientos": int(df["Nacimientos"].mean())
      }
      return resumen
 
