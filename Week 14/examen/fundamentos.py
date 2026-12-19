@@ -14,12 +14,12 @@ ORDEN QUE SUGERIMOS
 Contexto: la energía de las plantas se mide en kilovatios hora (kWh), pero los informes la
 presentan en gigavatios hora (GWh). 1 GWh equivale a un millón de kWh.
 
-REQUISITO 1 · a_gwh(kwh)
+REQUISITO 1 · a_gwh(kwh) #Python puro
      Hacemos que reciba una cantidad de energía en kWh y devuelva cuántos GWh son, con un decimal.
      Esperamos: 4 562 000 kWh dan 4.6 GWh; cero kWh dan 0.0; 49 000 kWh dan 0.0 (menos de
      50 000 kWh no llega a 0.1 GWh).
 
-REQUISITO 2 · pedir_anio(minimo, maximo)
+REQUISITO 2 · pedir_anio(minimo, maximo) #Python puro
      Hacemos que pida un año por teclado y no avance hasta tener uno válido: un número entero
      dentro del rango, con ambos extremos incluidos.
      Esperamos: si escribimos letras, un texto vacío o un año fuera del rango, el programa explica
@@ -36,10 +36,25 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
-
-
-
+def a_gwh(kwh): #Requisito 1
+     return round(kwh / 1000000,1)
+     #TODO Aquí va el código de pruebas de este modulo
+def pedir_anio(minimo, maximo): #Requisito 2
+     while True:
+          inicio = input(f"Ingresa un año ({minimo}-{maximo}): ").strip()
+          try:
+               anio = int(inicio)
+               if minimo <= anio <= maximo:
+                    return anio
+               else:
+                    print(f" Error al ingresar el año, ingrese uno año que esté entre {minimo} y {maximo}.")
+          except ValueError:
+               print(f"Ingrese un número entero válido.")
 
 if __name__ == "__main__":
-     pass
-     #TODO Aquí va el código de pruebas de este modulo
+     print(a_gwh(4562000)) #dan 4.6 gwh
+     print(a_gwh(0))  #dan 0.0 gwh
+     print(a_gwh(49000))  #dan 0.0 gwh
+          
+     anio = pedir_anio(2019,2025)
+     print(f"Año válido:{anio}")

@@ -41,3 +41,91 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+import matplotlib.pyplot as plt
+from analisis import planta_record, resumen
+from datos import preparar_datos
+from fundamentos import a_gwh, pedir_anio
+from graficos import graficar_por_anio
+
+#Mi Cedula termina en 7
+anio_fijo = 2019 
+fuente_fija = "Eólica"
+planta_fija = "PE Valle Central"
+
+def menu(): #Requisito 7
+   print("\n --- MENU PRINCIPAL PARA EL ANÁLISIS DE ENERGIA ---")
+   print("1. Resumen General")
+   print("2. Planta récord")
+   print("3. Grafico por año")
+   print("0 Salir del menu")
+
+
+def main():
+   df = preparar_datos()
+   if df is None:
+      input("No pueden analizar los datos... Enter para salir")
+      return
+
+   while True:
+      menu()
+      opcion = input("Ingrese una opción: ").strip()
+
+      if opcion == "1":
+         data = resumen(df)
+         registros = data.get("registros", 0)
+         plantas = data.get("plantas", 0)
+         if "total_gwh" in data:
+            total_gwh = data["total_gwh"]
+         else:
+            total_gwh = a_gwh(data.get("total_kwh", 0))
+         porcentaje_hidrica = data.get("porcentaje_hidrica", 0)
+
+         print(f"Total Registros: {registros:,.0f}")
+         print(f"Total Plantas: {plantas:,.0f}")
+         print(f"Total en GWH: {total_gwh:,.1f} GWh")
+         print(f"Hidrica %: {porcentaje_hidrica:,.1f}%")
+#elif opcion == "2": #Escrito
+          #  anio = 2024
+           # record = planta_record(df, anio)
+            #if record is None:
+            #   print(f"No hay datos para el año {anio}.")
+            #else:
+             #  planta, energia_raw = record
+              # energia_gwh = a_gwh(energia_raw)
+               #print(f"anio: {anio}")
+               #print(f"planta: {planta}")
+               #print(f"energia_gwh: {energia_gwh:,.1f} 
+      elif opcion == "2":
+         anio = pedir_anio(anio_fijo, anio_fijo)
+         record = planta_record(df, anio)
+         if record is None:
+            print(f"No hay datos para el año {anio}.")
+         else:
+            planta, energia_raw = record
+            energia_gwh = a_gwh(energia_raw)
+            print(f"Año: {anio}")
+            print(f"Planta: {planta}")
+            print(f"Energia: {energia_gwh:,.1f} GWh")
+
+      elif opcion == "3":
+         df_filtrado = df[
+            (df["Año"] == anio_fijo)
+            & (df["Fuente"] == fuente_fija)
+            & (df["Planta"] == planta_fija)
+         ]
+         archivo = "grafico_anios.png"
+         graficar_por_anio(df_filtrado, archivo, fuente=fuente_fija)
+         plt.show()
+         plt.close("all")
+
+      elif opcion == "0":
+         input("Saliendo del programa... Presione Enter para continuar")
+         break
+
+      else:
+         print("Opción no válida. Por favor, elija una opción del 0 al 3.")
+         
+         
+         
+if __name__ == "__main__":
+    main()

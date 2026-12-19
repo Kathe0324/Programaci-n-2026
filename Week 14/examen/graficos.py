@@ -34,3 +34,59 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+import matplotlib.pyplot as plt
+from fundamentos import a_gwh
+
+def graficar_por_anio(datos, archivo, fuente=None): #Requisito 6
+    if fuente is not None:
+      datos_filtrados = datos[datos["Fuente"] == fuente]
+      titulo = f"Energía generada por año - {fuente}"
+    else:
+      datos_filtrados = datos
+      titulo = "Energía total generada por año (Todas las fuentes)"
+      
+    df_anio = (
+      datos_filtrados.groupby("Año")["Energia_Total"]
+        .sum()
+        .sort_index()
+        .reset_index()
+    )
+    df_anio["Energia_GWh"] = df_anio["Energia_Total"].apply(a_gwh)
+
+    serie_x = "Año"
+    filtro = "Energia_GWh"
+    grafico = df_anio.plot(
+        x=serie_x,
+        y=filtro,
+        marker="o",
+        title=titulo,
+        xlabel="Año",
+        ylabel="Energía (GWh)",
+        figsize=(10, 6),
+    )
+
+    plt.tight_layout()
+    plt.savefig(archivo)
+
+    return grafico
+
+if __name__ == "__main__":
+    from datos import preparar_datos
+
+    fuente_fija = "Eólica" #Escrito
+    df = preparar_datos()
+    if df is None:
+        print("No se pudieron cargar los datos.")
+    else:
+        df_fuente = df[df["Fuente"] == fuente_fija]
+        por_anio = df_fuente.groupby("Año")["Energia_Total"].sum().sort_index()
+
+        if len(por_anio) > 0:
+            anio_min = por_anio.idxmin()
+            gwh_min = a_gwh(por_anio.min())
+            print(f"Año con menor energía ({fuente_fija}): {anio_min} - {gwh_min:,.1f} GWh")
+            print(por_anio.apply(a_gwh))
+
+        graficar_por_anio(df, "energia_total_anual.png")
+        graficar_por_anio(df, "energia_eolica_anual.png", fuente=fuente_fija)
+        plt.show()

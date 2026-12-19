@@ -37,3 +37,54 @@ Revisamos:  python comprobar.py
 """
 
 # Escribimos TODO nuestro código debajo de esta línea
+from pathlib import Path #Requisito 3 parte 1
+import pandas as pd
+
+RUTA = Path(__file__).parent / "generacion_electrica_cr.csv" #Requisito 3 parte 2
+
+def cargar_datos(ruta): #Requisito 3 parte 3
+   try:
+      datos = pd.read_csv(ruta)
+      return datos
+   except FileNotFoundError:
+      print(f"No se encontró el archivo {ruta}")
+      return None
+
+def agregar_total(datos): # Requisito 3 parte 4   
+   if datos is None:
+      return None
+   copia = datos.copy()
+   copia["Energia_Total"] = (
+      copia["Energia_Punta"] + copia["Energia_Valle"] + copia["Energia_Noche"]
+   )
+   return copia
+
+def preparar_datos(): # Requisito 3 parte 5
+   datos = cargar_datos(RUTA)
+   if datos is None:
+      return None
+   return agregar_total(datos)
+
+def contar_filas_por_mes(df, anio_fijo=None, fuente_fija=None, planta_fija=None): #Escrito
+   datos = df.copy()
+   if anio_fijo is not None:
+      datos = datos[datos["Año"] == anio_fijo]
+   if fuente_fija is not None:
+      datos = datos[datos["Fuente"] == fuente_fija]
+   if planta_fija is not None:
+      datos = datos[datos["Planta"] == planta_fija]
+   return datos.groupby("Mes").size().sort_index()
+
+if __name__ == "__main__":
+   anio_fijo = 2019 
+   fuente_fija = "Eólica"
+   planta_fija = "PE Valle Central"
+
+   df = preparar_datos()
+   if df is None:
+      print("No se pudieron cargar los datos.")
+   else:
+      por_mes = contar_filas_por_mes(df, anio_fijo=anio_fijo, fuente_fija=fuente_fija) #Escrito
+      print(por_mes)
+      print(f"Total filas: {por_mes.sum()}")
+      
