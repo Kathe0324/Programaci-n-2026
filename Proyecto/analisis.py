@@ -1,13 +1,18 @@
-"Proyecto Transacciones No Reconocidas."
+'Funciones para el Proyecto Transacciones No Reconocidas'
 from lector_proyecto_csv import cargar_proyecto
-from datos import cargadatos 
+from datos import cargadatos, limpiar_montos
 
 #Cargamos los datos limpios
 proyecto = cargar_proyecto()
 
-def explorar_proyecto(proyecto):
-    print("Clientes: ", len(proyecto))
-
+def top_clientes(df, n=5):
+    return (
+        df.groupby("Cliente")["Monto"]
+        .agg(Transacciones="count", Monto_Total="sum")
+        .sort_values("Monto_Total", ascending=False)
+        .head(n)
+    )
+    
 def metodos(df, columna="Metodo"):
     if columna not in df.columns:
         return "No disponible"
@@ -20,10 +25,10 @@ def metodos(df, columna="Metodo"):
     return f"{len(conteo)} ({detalle})"
 
 def sumar_montos(proyecto):
+    df = limpiar_montos(proyecto)
     total = 0.0
-    for fila in proyecto:
-        monto_nuevo = float(str(fila["Monto"]).replace("$", "").replace(",", "").strip())
-        total += monto_nuevo
+    for monto in df["Monto"]:
+        total += monto
     return total
 
 def contar_procesadores(proyecto):
@@ -76,7 +81,6 @@ def contar_metodos(proyecto):
     return conteo
 
 if __name__ == "__main__":
-    explorar_proyecto(proyecto)
     print(f"Monto total de las transacciones no reconocidas: {sumar_montos(proyecto):,.2f}")
     contar_procesadores(proyecto)
     contar_metodos(proyecto)

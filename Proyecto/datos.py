@@ -1,9 +1,16 @@
-#Limpieza de datos 
-            
+'Limpieza de datos'
+
 import pandas as pd
 from pathlib import Path
 
-def limpiar_montos(df):
+COLUMNAS_REQUERIDAS = ["Cliente", "Monto", "Razon"]
+
+def validar_columnas(df):
+    faltantes = [col for col in COLUMNAS_REQUERIDAS if col not in df.columns]
+    if faltantes:
+        raise ValueError(f"Faltan columnas en el CSV: {', '.join(faltantes)}")
+    
+def limpiar_montos(df): #Limpiamos el monto para poder tener un mismo formato y que sea compatible
     if isinstance(df, list):
         df = pd.DataFrame(df)
 
@@ -12,8 +19,7 @@ def limpiar_montos(df):
     df["Monto"] = pd.to_numeric(df["Monto"], errors="coerce").fillna(0.0)
     return df
 
-
-def cargadatos(archivo="Proyecto"):
+def cargadatos(archivo="Proyecto"):  #Limpiamos el proyecto, unificando las razones y homogeneizando el contenido
     RUTA = Path(__file__).parent / f"{archivo}.csv"
     df = pd.read_csv(RUTA)
 
