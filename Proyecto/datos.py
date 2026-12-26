@@ -1,4 +1,4 @@
-'Limpieza de datos'
+'Limpieza de datos y Validacion de columnas'
 
 import pandas as pd
 from pathlib import Path
@@ -10,12 +10,22 @@ def validar_columnas(df):
     if faltantes:
         raise ValueError(f"Faltan columnas en el CSV: {', '.join(faltantes)}")
     
-def limpiar_montos(df): #Limpiamos el monto para poder tener un mismo formato y que sea compatible
+def limpiar_montos(df):  # Limpiamos el monto para poder tener un mismo formato y que sea compatible
     if isinstance(df, list):
         df = pd.DataFrame(df)
 
     df = df.copy()
-    df["Monto"] = (df["Monto"].astype(str).str.replace("$", "", regex=False).str.replace(",", "", regex=False).str.strip())
+    if df.empty or "Monto" not in df.columns:
+        df["Monto"] = pd.Series(dtype="float64")
+        return df
+
+    df["Monto"] = (
+        df["Monto"]
+        .astype(str)
+        .str.replace("$", "", regex=False)
+        .str.replace(",", "", regex=False)
+        .str.strip()
+    )
     df["Monto"] = pd.to_numeric(df["Monto"], errors="coerce").fillna(0.0)
     return df
 
@@ -36,5 +46,4 @@ def cargadatos(archivo="Proyecto"):  #Limpiamos el proyecto, unificando las razo
     df["Razon"] = df["Razon"].str.strip().replace(equivalencias)
     df = limpiar_montos(df)
     return df
-
 #print("--- EJECUTANDO LIMPIEZA ---")
